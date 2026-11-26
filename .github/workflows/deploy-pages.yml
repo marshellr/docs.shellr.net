@@ -25,6 +25,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check local links before publication
+        run: python3 .github/scripts/check-docs-links.py .
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
@@ -36,3 +39,6 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify published HTTPS documents from runner
+        run: python3 .github/scripts/check-docs-links.py . --verify-published
